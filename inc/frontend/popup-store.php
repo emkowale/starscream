@@ -134,6 +134,10 @@ if (!function_exists('starscream_render_popup_store_banner')) {
     echo '<div class="btx-popup-store-banner" data-popup-store="1" data-popup-store-close="' . esc_attr((string) $timestamp_ms) . '" role="region" aria-label="Popup store closing countdown">';
     echo '<div class="btx-popup-store-banner__inner">';
     echo '<div class="btx-popup-store-banner__message">Store closing on <time datetime="' . esc_attr($datetime) . '">' . esc_html($date_label) . '</time></div>';
+    $employee_coupon_code = starscream_get_popup_store_employee_coupon_code();
+    if ($employee_coupon_code !== '') {
+      echo '<div class="btx-popup-store-banner__coupon">Employee offer: use <strong>' . esc_html($employee_coupon_code) . '</strong> for up to ' . wp_kses_post(wc_price(300)) . ' off this order. Pay any amount above that yourself.</div>';
+    }
     echo '<div class="btx-popup-store-banner__countdown" data-popup-store-countdown aria-live="polite">';
     echo '<span data-popup-store-days>0</span>D <span data-popup-store-hours>00</span>:<span data-popup-store-minutes>00</span>:<span data-popup-store-seconds>00</span>';
     echo '</div>';

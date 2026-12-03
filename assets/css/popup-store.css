@@ -32,6 +32,22 @@
   text-transform: uppercase;
 }
 
+.btx-popup-store-banner__coupon {
+  max-width: 960px;
+  font-size: .9rem;
+  line-height: 1.35;
+}
+
+.btx-popup-store-banner__coupon strong {
+  display: inline-block;
+  margin: 0 2px;
+  padding: 1px 7px;
+  color: #0f3b63;
+  background: #ffffff;
+  border-radius: 4px;
+  letter-spacing: .04em;
+}
+
 .btx-popup-store-banner__countdown {
   display: inline-flex;
   align-items: baseline;
@@ -42,6 +58,38 @@
   font-size: 1.2rem;
   font-weight: 800;
   line-height: 1;
+}
+
+.btx-popup-store-credit {
+  box-sizing: border-box;
+  width: min(100% - 32px, 960px);
+  margin: 18px auto;
+  padding: 16px 20px;
+  color: #18344d;
+  background: #eef5f8;
+  border: 1px solid #c8d5dd;
+  border-left: 5px solid #c5262f;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(8, 46, 79, .08);
+  font-family: var(--header-footer-font);
+}
+
+.btx-popup-store-credit__heading {
+  margin-bottom: 4px;
+  color: #0f3b63;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.btx-popup-store-credit p {
+  margin: 4px 0 0;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.btx-popup-store-credit__note {
+  color: #526879;
+  font-size: .88rem !important;
 }
 
 body.btx-popup-store-active .btx-site-header + .btx-popup-store-banner {
@@ -65,6 +113,16 @@ body.btx-popup-store-active.btx-transparent-header-enabled.home main {
 }
 
 @media (max-width: 768px) {
+  .btx-popup-store-credit {
+    width: calc(100% - 24px);
+    margin: 12px auto;
+    padding: 14px 15px;
+  }
+
+  .btx-popup-store-credit p {
+    font-size: .96rem;
+  }
+
   body.single-product.btx-popup-store-active
     .btx-popup-store-banner + .woocommerce-notices-wrapper {
     margin-top: calc(var(--btx-header-height, 0px) + var(--btx-popup-store-height, 0px) + 10px);
@@ -77,6 +135,11 @@ body.btx-popup-store-active.btx-transparent-header-enabled.home main {
 
   .btx-popup-store-banner__message {
     font-size: .82rem;
+  }
+
+  .btx-popup-store-banner__coupon {
+    max-width: 100%;
+    font-size: .76rem;
   }
 
   .btx-popup-store-banner__countdown {

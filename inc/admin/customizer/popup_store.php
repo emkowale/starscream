@@ -51,4 +51,18 @@ add_action('customize_register', function ($wp_customize) {
     'priority'        => 3,
     'active_callback' => 'starscream_is_popup_store_enabled',
   ]);
+
+  $wp_customize->add_setting('popup_store_employee_coupon_code', [
+    'default'           => '',
+    'sanitize_callback' => function ($value) {
+      return strtoupper(trim(sanitize_text_field($value)));
+    },
+  ]);
+  $wp_customize->add_control('popup_store_employee_coupon_code', [
+    'label'       => 'Employee $300 coupon code',
+    'description' => 'Enter the shared WooCommerce coupon code. Configure it as a $300 fixed-cart discount. Its remaining discount is shown on the cart and checkout, and the code is only valid while this popup store is active.',
+    'section'     => $section,
+    'type'        => 'text',
+    'priority'    => 4,
+  ]);
 }, 10);
