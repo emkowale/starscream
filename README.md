@@ -52,10 +52,6 @@ All includes use `starscream_locate()` so the child version wins automatically.
 
 ## Popup Store employee coupon
 
-In **Appearance → Customize → Popup Store**, set the shared employee coupon code. Configure that WooCommerce coupon as a `$300` fixed-cart discount. When the Popup Store is enabled and before its closing time, the banner advertises the code, and cart/checkout show the remaining discount on the current order. The code is rejected while the Popup Store is off or after it closes.
-
-For a QR link that applies the configured code, add `?btx_employee_coupon=CODE` to the store URL. If the cart is empty, Starscream holds the coupon in the shopper's session and applies it when their first item is added. The shared code can be redeemed on multiple separate orders while the Popup Store is active; this does not track an individual employee's lifetime allowance.
-
 ---
 
 ## Included modules (add-only)

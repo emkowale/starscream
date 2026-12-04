@@ -32,22 +32,6 @@
   text-transform: uppercase;
 }
 
-.btx-popup-store-banner__coupon {
-  max-width: 960px;
-  font-size: .9rem;
-  line-height: 1.35;
-}
-
-.btx-popup-store-banner__coupon strong {
-  display: inline-block;
-  margin: 0 2px;
-  padding: 1px 7px;
-  color: #0f3b63;
-  background: #ffffff;
-  border-radius: 4px;
-  letter-spacing: .04em;
-}
-
 .btx-popup-store-banner__countdown {
   display: inline-flex;
   align-items: baseline;
@@ -135,11 +119,6 @@ body.btx-popup-store-active.btx-transparent-header-enabled.home main {
 
   .btx-popup-store-banner__message {
     font-size: .82rem;
-  }
-
-  .btx-popup-store-banner__coupon {
-    max-width: 100%;
-    font-size: .76rem;
   }
 
   .btx-popup-store-banner__countdown {
