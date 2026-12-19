@@ -1,0 +1,62 @@
+/* Loaded only when a site enables the scroll logo spin feature. */
+.starscream-spin__scene {
+  position: relative;
+  display: block;
+  perspective: 900px;
+  isolation: isolate;
+}
+.starscream-spin__rotor {
+  position: relative;
+  display: block;
+  transform: rotateY(var(--starscream-spin-angle, 0deg));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.starscream-spin__rotor > img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  animation: none !important;
+  backface-visibility: hidden;
+  filter: none;
+}
+.starscream-spin__face {
+  transform: translateZ(8px);
+}
+.starscream-spin__edge,
+.starscream-spin__back {
+  position: absolute !important;
+  inset: 0;
+  pointer-events: none;
+}
+.starscream-spin__edge {
+  filter: brightness(.55) saturate(1.1);
+}
+.starscream-spin__spacer {
+  height: 0;
+}
+.starscream-spin__pinned > *:first-child {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.starscream-spin__pinned > .starscream-spin__spacer {
+  height: var(--starscream-spin-distance, 480px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .starscream-spin__rotor {
+    transform: none;
+  }
+  .starscream-spin__edge,
+  .starscream-spin__back {
+    display: none;
+  }
+  .starscream-spin__pinned > *:first-child {
+    position: relative;
+  }
+  .starscream-spin__pinned > .starscream-spin__spacer {
+    height: 0;
+  }
+}
