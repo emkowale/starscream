@@ -41,8 +41,8 @@ if (!function_exists('starscream_shipping_rate_label')) {
   }
 }
 
-// Core store defaults
-add_action('init', function () {
+// Core store defaults; run only on activation or when theme settings are saved.
+function starscream_configure_core_store_defaults() {
   update_option('woocommerce_store_address', '7555 Midland Road');
   update_option('woocommerce_store_address_2', '');
   update_option('woocommerce_store_city', 'Freeland');
@@ -53,10 +53,10 @@ add_action('init', function () {
   update_option('woocommerce_ship_to_countries', 'selling');
   update_option('woocommerce_calc_taxes', 'yes');
   update_option('blog_public', '1');
-});
+}
 
-// Seed Michigan-only tax rate
-add_action('init', function () {
+// Seed Michigan-only tax rate; this is intentionally not an init-time migration.
+function starscream_seed_michigan_tax_rate() {
   if (!class_exists('WC_Tax')) return;
   global $wpdb;
   $table = $wpdb->prefix . 'woocommerce_tax_rates';
@@ -93,10 +93,10 @@ add_action('init', function () {
 
   update_option('starscream_tax_seeded_mi_only', 1);
   delete_option('starscream_tax_seeded');
-}, 20);
+}
 
 // Shipping: USA zone with free shipping, flat rate, and optional local pickup.
-add_action('woocommerce_init', function () {
+function starscream_configure_shipping_zone() {
   if (!class_exists('WC_Shipping_Zones')) return;
   $zones = WC_Shipping_Zones::get_zones();
   $zone_id = null;
@@ -171,6 +171,18 @@ add_action('woocommerce_init', function () {
     $pickup->update_option('tax_status', 'none');
   }
 }, 25);
+
+
+function starscream_configure_store_settings() {
+  starscream_configure_core_store_defaults();
+  starscream_seed_michigan_tax_rate();
+  if (class_exists('WC_Shipping_Zones')) {
+    starscream_configure_shipping_zone();
+  }
+}
+
+add_action('after_switch_theme', 'starscream_configure_store_settings');
+add_action('customize_save_after', 'starscream_configure_store_settings');
 
 add_filter('woocommerce_package_rates', function ($rates, $package) {
   $filtered = [];
