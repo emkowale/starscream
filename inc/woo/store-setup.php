@@ -170,8 +170,7 @@ function starscream_configure_shipping_zone() {
     $pickup->update_option('cost', '0');
     $pickup->update_option('tax_status', 'none');
   }
-}, 25);
-
+}
 
 function starscream_configure_store_settings() {
   starscream_configure_core_store_defaults();
