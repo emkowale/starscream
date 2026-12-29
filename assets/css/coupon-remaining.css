@@ -1,0 +1,4 @@
+.starscream-coupon-balance { box-sizing: border-box; width: 100%; margin: 1rem 0; padding: 1rem; border: 1px solid currentColor; border-inline-start: 4px solid var(--accent-color, currentColor); border-radius: var(--site-radius, 8px); font-family: var(--header-footer-font, Inter, sans-serif); color: inherit; overflow-wrap: anywhere; }
+.starscream-coupon-balance__heading { display: block; font-weight: 700; }
+.starscream-coupon-balance p { margin: .5em 0 0; font: inherit; }
+.starscream-coupon-balance__note { font-size: .875em; }
